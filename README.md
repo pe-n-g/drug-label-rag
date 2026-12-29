@@ -95,11 +95,14 @@ LLM_MODEL=deepseek-chat
 ## 5. 运行教程
 
 ```powershell
-# 1) 校验语料/金标准集
+# 1) 校验语料/金标准集（先校验哈希、题量与页码级引文；建好索引后重跑会追加检查分块覆盖）
 python scripts/validate_data.py
 
 # 2) 构建两种切分的索引（会下载 BGE 模型；首次较慢）
 python scripts/build_index.py --mode all
+
+# 2b) 可选：索引建好后重跑，确认每条金标准证据都被两种切分的某个分块完整包含
+python scripts/validate_data.py
 
 # 3) 离线测试（19 项，不需要 API Key）
 python -m pytest -q tests

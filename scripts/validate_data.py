@@ -38,10 +38,14 @@ def main() -> int:
         problems.append(f"unexpected action counts: {counts}")
     # Check evidence is contained in at least one chunk for each chunking mode.
     chunk_texts = {}
+    skipped_modes = []
     for mode in ("fixed", "section"):
         path = PROCESSED_DIR / f"index_{mode}" / "chunks.jsonl"
         if not path.exists():
-            problems.append(f"missing index: {path} (run scripts/build_index.py)")
+            # Indexes are generated artifacts and are not committed, so a fresh
+            # clone runs this check after build_index.py.  Page-level evidence
+            # validation below still runs without any index.
+            skipped_modes.append(mode)
             continue
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
         chunk_texts[mode] = rows
@@ -65,12 +69,22 @@ def main() -> int:
                 ):
                     problems.append(f"{g['id']} quote not contained in any {mode} chunk (page {ev['page']})")
     print(f"manifest labels: {len(labels)}; golden items: {len(golden)}; actions: {counts}")
+    if skipped_modes:
+        print(
+            "note: index not built for "
+            + ", ".join(skipped_modes)
+            + "; page-level evidence checked, chunk coverage skipped. "
+            "Run `python scripts/build_index.py --mode all` then rerun this script for full validation."
+        )
     if problems:
         print("VALIDATION PROBLEMS:")
         for p in problems:
             print(" -", p)
         return 1
-    print("validation OK: hashes, counts and evidence-in-chunk coverage passed")
+    if skipped_modes:
+        print("validation OK: hashes, counts and page-level evidence passed (chunk coverage not checked yet)")
+    else:
+        print("validation OK: hashes, counts and evidence-in-chunk coverage passed")
     return 0
 
 
