@@ -9,6 +9,7 @@ import html
 import json
 from datetime import datetime
 from pathlib import Path
+from uuid import uuid4
 
 import numpy as np
 import streamlit as st
@@ -124,23 +125,42 @@ def _build_selected_index(mode: str, selected_labels: list[str], upload: dict | 
     return LocalIndex(chunks, np.vstack(emb), get_embedder())
 
 
-def _save_feedback(question: str, result: dict, vote: str) -> None:
+def _save_feedback(qa_id: str, question: str, result: dict, vote: str) -> tuple[bool, str]:
     try:
         path = CACHE_DIR / "feedback.jsonl"
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "a", encoding="utf-8") as f:
             f.write(json.dumps({
                 "time": datetime.now().isoformat(timespec="seconds"),
+                "answer_id": qa_id,
                 "vote": vote,
                 "question": question,
                 "status": result.get("status"),
                 "risk_level": result.get("risk_level"),
             }, ensure_ascii=False) + "\n")
-    except Exception:
-        pass
+        return True, ""
+    except Exception as exc:
+        return False, repr(exc)
 
 
-def render_result(question: str, result: dict, history_index: int) -> None:
+def _record_feedback(qa_id: str, question: str, result: dict, vote: str) -> None:
+    """Track the vote in this browser session and persist it for later analysis."""
+    feedback = st.session_state.setdefault("feedback", {})
+    previous = feedback.get(qa_id) or {}
+    if previous.get("vote") == vote and previous.get("saved"):
+        return
+    saved, error = _save_feedback(qa_id, question, result, vote)
+    feedback[qa_id] = {
+        "vote": vote,
+        "saved": saved,
+        "error": error,
+        "time": datetime.now().isoformat(timespec="seconds"),
+    }
+    if saved:
+        st.toast("感谢反馈，已记录为「有帮助」" if vote == "up" else "感谢反馈，已记录为「需改进」")
+
+
+def render_result(question: str, result: dict, qa_id: str) -> None:
     status = result.get("status", "error")
     risk = normalize_level(result.get("risk_level", "NA"))
     if status == "error":
@@ -186,10 +206,37 @@ def render_result(question: str, result: dict, history_index: int) -> None:
         f"模型：{result.get('model', '')} ｜ 大模型调用：{result.get('llm_calls', 0)} 次"
     )
     c1, c2 = st.columns([1, 1])
+    current_feedback = (st.session_state.get("feedback", {}) or {}).get(qa_id) or {}
+    vote = current_feedback.get("vote")
     with c1:
-        st.button("👍 有帮助", key=f"fb_up_{history_index}", on_click=_save_feedback, args=(question, result, "up"))
+        st.button(
+            "👍 已反馈：有帮助" if vote == "up" else "👍 有帮助",
+            key=f"fb_up_{qa_id}",
+            on_click=_record_feedback,
+            args=(qa_id, question, result, "up"),
+            type="primary" if vote == "up" else "secondary",
+            use_container_width=True,
+        )
     with c2:
-        st.button("👎 需改进", key=f"fb_down_{history_index}", on_click=_save_feedback, args=(question, result, "down"))
+        st.button(
+            "👎 已反馈：需改进" if vote == "down" else "👎 需改进",
+            key=f"fb_down_{qa_id}",
+            on_click=_record_feedback,
+            args=(qa_id, question, result, "down"),
+            type="primary" if vote == "down" else "secondary",
+            use_container_width=True,
+        )
+    if vote:
+        label = "有帮助" if vote == "up" else "需改进"
+        if current_feedback.get("saved"):
+            st.success(f"感谢你的反馈，已记录为「{label}」。")
+        else:
+            st.warning(
+                "反馈已记录在当前会话中，但写入反馈文件失败："
+                + str(current_feedback.get("error", "未知错误"))
+            )
+    else:
+        st.caption("这个回答有帮助吗？点击上方按钮即可反馈。")
     st.markdown(_disclaimer_html(), unsafe_allow_html=True)
     st.divider()
 
@@ -207,6 +254,7 @@ def main() -> None:
     st.session_state.setdefault("selected_labels", ["ibuprofen_sr"])
     st.session_state.setdefault("uploads", {})
     st.session_state.setdefault("history", [])
+    st.session_state.setdefault("feedback", {})
     st.session_state.setdefault("question_input", "")
 
     def load_example(qid: str) -> None:
@@ -305,7 +353,9 @@ def main() -> None:
                     else:
                         with st.spinner("正在检索说明书并生成带证据的回答…"):
                             result = answer_question(q, selected_docs, index=index, config="P2", llm=LLMClient())
-                        st.session_state["history"].insert(0, {"question": q, "result": result, "mode": mode})
+                        st.session_state["history"].insert(
+                            0, {"id": uuid4().hex, "question": q, "result": result, "mode": mode}
+                        )
                 except Exception as exc:
                     st.error(f"生成失败：{exc!r}")
 
@@ -313,8 +363,12 @@ def main() -> None:
     if history:
         st.subheader("回答记录")
         for idx, item in enumerate(history):
+            qa_id = item.get("id")
+            if not qa_id:
+                qa_id = uuid4().hex
+                item["id"] = qa_id
             st.caption(f"切分模式：{'章节感知' if item.get('mode') == 'section' else '固定长度'}")
-            render_result(item["question"], item["result"], idx)
+            render_result(item["question"], item["result"], qa_id)
     else:
         st.info("选择说明书或上传 PDF，输入问题即可看到带原文页码与风险等级的回答。")
 
