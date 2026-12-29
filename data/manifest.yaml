@@ -1,0 +1,109 @@
+# 说明书语料清单（检索日期：2026-12-29）。
+# 所有 PDF 均来自公开可访问的药品说明书页面，仅用于课程教学与研究；
+# 版权归原文权利人所有。公开发布仓库前请再次确认转载许可，或使用
+# scripts/fetch_labels.py 按 source_url 重新下载；报告中的结论仅对以下版本有效。
+labels:
+  - doc_id: ibuprofen_sr
+    generic_name: 布洛芬缓释胶囊
+    manufacturer: 南京易亨制药有限公司
+    marketing_authorization_holder: 南京易亨制药有限公司
+    approval_number: 未在 PDF 中标注
+    specification: 每粒 0.3g
+    version_date: 未在 PDF 中标注
+    source_url: https://www.hnysfww.com/data/m_c/1597346768216573755.pdf
+    source_site: 河南省医药服务网公开说明书 PDF
+    retrieved_at: "2026-12-29"
+    file: data/labels/ibuprofen_sr.pdf
+    sha256: 32a33edc66e5b188260634a0f63520e1b0204dd1fbf856efab664abc382aecf1
+    notes: PDF 中批准文号、修订日期为空白；表格/页眉页脚已由解析器清理。
+  - doc_id: acetaminophen
+    generic_name: 对乙酰氨基酚片
+    manufacturer: 山西同达药业有限公司
+    marketing_authorization_holder: 山西同达药业有限公司
+    approval_number: 国药准字H14022849
+    specification: 每片 0.3g
+    version_date: 未在 PDF 中标注
+    source_url: "http://www.tongyaojituan.cn/core/control/common/down.jsp?filename=/upload/file/2025/02/07/cb8ec33a3b554fb4aedb7faded8a1b86.pdf&title=对乙酰氨基酚片"
+    source_site: 同药集团官网说明书下载
+    retrieved_at: "2026-12-29"
+    file: data/labels/acetaminophen.pdf
+    sha256: 5e302f71d934f59af6b487db70ce9179cf45385213cee72d07c6b48a618a9fbe
+    notes: 说明书修订日期栏为空。
+  - doc_id: amoxicillin
+    generic_name: 阿莫西林胶囊
+    manufacturer: 广州白云山医药集团股份有限公司白云山制药总厂
+    marketing_authorization_holder: 广州白云山医药集团股份有限公司白云山制药总厂
+    approval_number: 国药准字H44021518
+    specification: 0.25g（按 C16H19N3O5S 计）
+    version_date: "2025-10-01（修改日期中最新）"
+    source_url: https://www.byszc.com/uploads/20261112/face0eb198ded007536e66ad645801a7.pdf
+    source_site: 白云山制药官网公开说明书 PDF
+    retrieved_at: "2026-12-29"
+    file: data/labels/amoxicillin.pdf
+    sha256: 83260d939394767c1f36dd266d497a597e1f1db6ff3fa20522b1b7060c6ef570
+    notes: 说明书含多个分节重复标题，解析时按【…】标题切分。
+  - doc_id: aspirin
+    generic_name: 阿司匹林肠溶片
+    manufacturer: 山西同达药业有限公司
+    marketing_authorization_holder: 山西同达药业有限公司
+    approval_number: 国药准字H14021593
+    specification: 每片 50mg
+    version_date: "2014-01-17（核准日期）"
+    source_url: "http://www.tongyaojituan.cn/core/control/common/down.jsp?filename=/upload/file/2025/02/07/7433350d4dd34af2add6fe2009fa417d.pdf&title=阿司匹林肠溶片"
+    source_site: 同药集团官网说明书下载
+    retrieved_at: "2026-12-29"
+    file: data/labels/aspirin.pdf
+    sha256: 252ba6ee477de2b15fc20d5133eaba5bec728056b3ca23885b71528e2438673c
+    notes: PDF 中修改日期栏为空。
+  - doc_id: clarithromycin
+    generic_name: 克拉霉素片
+    manufacturer: 广州白云山医药集团股份有限公司白云山制药总厂
+    marketing_authorization_holder: 广州白云山医药集团股份有限公司白云山制药总厂（按生产企业栏）
+    approval_number: 国药准字H20063961
+    specification: 0.25g/片
+    version_date: "2015-11-30（修改日期中最新）"
+    source_url: http://www.byszc.com/upfile/2018/04/20180418105207_816.pdf
+    source_site: 白云山制药官网公开说明书 PDF
+    retrieved_at: "2026-12-29"
+    file: data/labels/clarithromycin.pdf
+    sha256: af1e4978162a422f5c65794103a7181b4c8f21bb5e1b139e1db92b46bc1a1e15
+    notes: 无单独上市许可持有人栏，持有人按生产企业栏记录。
+  - doc_id: omeprazole
+    generic_name: 奥美拉唑肠溶胶囊
+    manufacturer: 珠海润都制药股份有限公司
+    marketing_authorization_holder: 珠海润都制药股份有限公司
+    approval_number: 国药准字H20066724
+    specification: 每粒 20mg
+    version_date: "2025-09-30（修改日期中最新）"
+    source_url: http://www.rdpharma.cn/enet_upload/file/20250816/20250816001027_16150.pdf
+    source_site: 润都制药官网公开说明书 PDF
+    retrieved_at: "2026-12-29"
+    file: data/labels/omeprazole.pdf
+    sha256: a928ba11d2fbec5e15a2b6ffc1709b20e3c980074af70b31584474b0b9bd16f9
+    notes: ""
+  - doc_id: metformin
+    generic_name: 盐酸二甲双胍片
+    manufacturer: MERCK SANTE s.a.s.
+    marketing_authorization_holder: MERCK SANTE s.a.s.
+    approval_number: 国药准字HJ20200040
+    specification: 每片 0.5g
+    version_date: "2026-01-23（修改日期中最新）"
+    source_url: http://zy.yaozh.com/instruct/sms20260528/wj202605271603.pdf
+    source_site: 药智网公开说明书 PDF
+    retrieved_at: "2026-12-29"
+    file: data/labels/metformin.pdf
+    sha256: e6adafb13a30048b0e29beb49028cacf96036f9f1f073f3bbaef8582d7740c1b
+    notes: 原研进口说明书，14 页。
+  - doc_id: montmorillonite
+    generic_name: 蒙脱石散
+    manufacturer: 海南先声药业有限公司
+    marketing_authorization_holder: 海南先声药业有限公司
+    approval_number: 国药准字H19990307
+    specification: 每袋含蒙脱石 3g
+    version_date: "2025-10-01"
+    source_url: https://www.simcere.com/attached/upload/file/20260803/6392136230992594566985456.pdf
+    source_site: 先声药业官网公开说明书 PDF
+    retrieved_at: "2026-12-29"
+    file: data/labels/montmorillonite.pdf
+    sha256: 35e073478a3d2f9ebac4a3af3c2900564024f599c75ba607a0a1ae992f69599f
+    notes: 单页说明书。

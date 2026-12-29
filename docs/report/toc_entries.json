@@ -1,0 +1,247 @@
+[
+  {
+    "level": 1,
+    "number": "1",
+    "title": "绪论"
+  },
+  {
+    "level": 2,
+    "number": "1.1",
+    "title": "小组成员及任务分配说明"
+  },
+  {
+    "level": 2,
+    "number": "1.2",
+    "title": "项目背景与意义"
+  },
+  {
+    "level": 2,
+    "number": "1.3",
+    "title": "本文主要内容"
+  },
+  {
+    "level": 2,
+    "number": "1.4",
+    "title": "设计平台"
+  },
+  {
+    "level": 1,
+    "number": "2",
+    "title": "主要技术"
+  },
+  {
+    "level": 2,
+    "number": "2.1",
+    "title": "检索增强生成"
+  },
+  {
+    "level": 2,
+    "number": "2.2",
+    "title": "文本向量、BM25 与 RRF"
+  },
+  {
+    "level": 2,
+    "number": "2.3",
+    "title": "切分策略与页码保持"
+  },
+  {
+    "level": 2,
+    "number": "2.4",
+    "title": "提示词工程与结构化输出"
+  },
+  {
+    "level": 2,
+    "number": "2.5",
+    "title": "引用校验与风险分级"
+  },
+  {
+    "level": 2,
+    "number": "2.6",
+    "title": "工程与评测平台"
+  },
+  {
+    "level": 1,
+    "number": "3",
+    "title": "需求分析"
+  },
+  {
+    "level": 2,
+    "number": "3.1",
+    "title": "功能需求"
+  },
+  {
+    "level": 2,
+    "number": "3.2",
+    "title": "非功能需求"
+  },
+  {
+    "level": 2,
+    "number": "3.3",
+    "title": "可行性与合规分析"
+  },
+  {
+    "level": 1,
+    "number": "4",
+    "title": "总体设计"
+  },
+  {
+    "level": 2,
+    "number": "4.1",
+    "title": "项目总体架构"
+  },
+  {
+    "level": 2,
+    "number": "4.2",
+    "title": "项目功能模块"
+  },
+  {
+    "level": 2,
+    "number": "4.3",
+    "title": "数据流与设计取舍"
+  },
+  {
+    "level": 1,
+    "number": "5",
+    "title": "前后端及数据可视化模块设计与实现"
+  },
+  {
+    "level": 2,
+    "number": "5.1",
+    "title": "界面布局与交互"
+  },
+  {
+    "level": 2,
+    "number": "5.2",
+    "title": "风险可视化与引用展示"
+  },
+  {
+    "level": 2,
+    "number": "5.3",
+    "title": "运行配置与日志反馈"
+  },
+  {
+    "level": 1,
+    "number": "6",
+    "title": "数据采集、分析及预处理模块设计与实现"
+  },
+  {
+    "level": 2,
+    "number": "6.1",
+    "title": "语料来源与版本管理"
+  },
+  {
+    "level": 2,
+    "number": "6.2",
+    "title": "逐页解析与章节识别"
+  },
+  {
+    "level": 2,
+    "number": "6.3",
+    "title": "两种切分策略"
+  },
+  {
+    "level": 2,
+    "number": "6.4",
+    "title": "金标准集构建与校验"
+  },
+  {
+    "level": 2,
+    "number": "6.5",
+    "title": "数据统计与分析"
+  },
+  {
+    "level": 1,
+    "number": "7",
+    "title": "人工智能算法模块设计与实现"
+  },
+  {
+    "level": 2,
+    "number": "7.1",
+    "title": "RAG 流程与提示词"
+  },
+  {
+    "level": 2,
+    "number": "7.2",
+    "title": "检索与融合"
+  },
+  {
+    "level": 2,
+    "number": "7.3",
+    "title": "风险分级规则"
+  },
+  {
+    "level": 2,
+    "number": "7.4",
+    "title": "引用校验、拒答与安全降级"
+  },
+  {
+    "level": 2,
+    "number": "7.5",
+    "title": "实验设计"
+  },
+  {
+    "level": 2,
+    "number": "7.6",
+    "title": "主要结果"
+  },
+  {
+    "level": 2,
+    "number": "7.7",
+    "title": "错误分析"
+  },
+  {
+    "level": 2,
+    "number": "7.8",
+    "title": "讨论与局限"
+  },
+  {
+    "level": 1,
+    "number": "8",
+    "title": "大模型使用情况说明"
+  },
+  {
+    "level": 2,
+    "number": "8.1",
+    "title": "使用的模型工具与环节"
+  },
+  {
+    "level": 2,
+    "number": "8.2",
+    "title": "代表性提示词"
+  },
+  {
+    "level": 2,
+    "number": "8.3",
+    "title": "辅助占比与作用"
+  },
+  {
+    "level": 2,
+    "number": "8.4",
+    "title": "优势、问题与诚信说明"
+  },
+  {
+    "level": 1,
+    "number": "9",
+    "title": "总结与展望"
+  },
+  {
+    "level": 2,
+    "number": "9.1",
+    "title": "总结"
+  },
+  {
+    "level": 2,
+    "number": "9.2",
+    "title": "局限与展望"
+  },
+  {
+    "level": 1,
+    "number": "",
+    "title": "参考文献"
+  },
+  {
+    "level": 1,
+    "number": "",
+    "title": "附录 部分代码"
+  }
+]
