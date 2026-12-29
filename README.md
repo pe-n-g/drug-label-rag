@@ -98,7 +98,7 @@ LLM_MODEL=deepseek-chat
 # 1) 校验语料/金标准集（先校验哈希、题量与页码级引文；建好索引后重跑会追加检查分块覆盖）
 python scripts/validate_data.py
 
-# 2) 构建两种切分的索引（会下载 BGE 模型；首次较慢）
+# 2) 仓库已带预构建索引，可直接跳到第 3 步；如需重新生成两种切分的索引（会下载 BGE 模型）：
 python scripts/build_index.py --mode all
 
 # 2b) 可选：索引建好后重跑，确认每条金标准证据都被两种切分的某个分块完整包含
@@ -155,7 +155,7 @@ drug-label-rag/
 │  ├─ labels/                     # 8 份说明书 PDF
 │  ├─ manifest.yaml               # 来源、版本、SHA-256
 │  ├─ eval/golden_set.jsonl       # 60 题金标准
-│  └─ processed/                  # 索引（构建后生成，不入库）
+│  └─ processed/                  # 预构建索引（入库以便 Streamlit Cloud 直接启动，约 1 MB）
 ├─ tests/                         # pytest
 ├─ docs/
 │  ├─ report/                     # Word 与 PDF 报告

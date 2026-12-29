@@ -1,0 +1,5 @@
+{
+  "chunk_count": 230,
+  "embedding_dim": 512,
+  "embed_name": "BAAI/bge-small-zh-v1.5"
+}

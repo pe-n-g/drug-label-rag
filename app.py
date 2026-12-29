@@ -7,6 +7,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import os
 from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
@@ -33,6 +34,30 @@ from src.retrieval.hybrid import LocalIndex
 from src.retrieval.store import load_index
 
 st.set_page_config(page_title="药品说明书证据问答助手（科普版）", page_icon="💊", layout="wide")
+
+
+def _load_cloud_secrets() -> None:
+    """On Streamlit Community Cloud expose Secrets as the env vars config reads."""
+    try:
+        secrets = st.secrets
+        for key in (
+            "LLM_API_KEY",
+            "LLM_BASE_URL",
+            "LLM_MODEL",
+            "LLM_TEMPERATURE",
+            "MAX_TOKENS",
+            "REQUEST_TIMEOUT",
+            "TOP_K",
+            "MAX_CONTEXT_CHARS",
+            "EMBED_MODEL",
+            "EMBED_DEVICE",
+            "ALLOW_HASH_FALLBACK",
+        ):
+            if key in secrets and not os.getenv(key):
+                os.environ[key] = str(secrets[key])
+    except Exception:
+        # No Streamlit secrets (local run) is the normal case.
+        pass
 
 CSS = """
 <style>
@@ -242,6 +267,7 @@ def render_result(question: str, result: dict, qa_id: str) -> None:
 
 
 def main() -> None:
+    _load_cloud_secrets()
     st.markdown(CSS, unsafe_allow_html=True)
     st.title("💊 药品说明书证据问答助手（科普版）")
     st.caption("只回答说明书原文怎么写、在第几页、属于哪类风险提示；不替代医生或药师的判断。")
