@@ -61,7 +61,7 @@ def update_cover(doc: Document) -> None:
     p[14].runs[7].text = "毛帆"
     p[14].runs[13].text = "    202508170224  "
     # date: runs 3..10 currently 2 02 6 年 x 月 x 日
-    for i, text in zip(range(3, 11), ["2026", "", "", "年", "12", "月", "30", "日"]):
+    for i, text in zip(range(3, 11), ["2026", "", "", "年", "12", "月", "31", "日"]):
         p[15].runs[i].text = text
     # abstract page title
     p[20].runs[0].text = "药品说明书证据问答与风险分级"
